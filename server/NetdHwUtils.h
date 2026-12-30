@@ -39,8 +39,11 @@ inline bool isOemIface(const std::string& iface) {
     });
 }
 
+// Legacy Qualcomm Wi-Fi calling terminates the ePDG tunnel in the modem, so netmgrd has to forward
+// between its OEM network and the Wi-Fi interface.
 inline bool isValidOtherIface(const std::string& iface) {
-    return iface.starts_with(IPSEC_IFACE_PREFIX) || iface.starts_with("dummy");
+    return iface.starts_with(IPSEC_IFACE_PREFIX) || iface.starts_with("dummy") ||
+           iface.starts_with("wlan");
 }
 
 inline bool isValidForwardingPair(const std::string& inputIfName, const std::string& outputIfName,
